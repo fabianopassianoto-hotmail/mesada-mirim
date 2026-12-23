@@ -110,6 +110,7 @@ public final class MesadaDb extends SQLiteOpenHelper {
         }
     }
     private void createCycle(LocalDate start) {
+        if(cycleType().equals("WEEKLY")) start=start.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(weekStart())));
         LocalDate end=cycleType().equals("MONTHLY")?start.withDayOfMonth(start.lengthOfMonth()):start.plusDays(6);
         ContentValues v=new ContentValues(); v.put("start_date",start.toString()); v.put("end_date",end.toString()); v.put("status","OPEN"); long id=getWritableDatabase().insert("cycles",null,v);
         insertAll(id,start,end);
