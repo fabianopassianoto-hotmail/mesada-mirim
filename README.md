@@ -10,6 +10,7 @@ Aplicativo Android nativo e offline para a criança acompanhar tarefas e aprende
 - Validação que bloqueia a configuração quando as tarefas passam do teto.
 - Marcação/desmarcação imediata, edição futura das tarefas e desativação sem apagar marcações existentes.
 - Fechamento do ciclo ao abrir o app depois da data final; histórico com estado Pago/Pendente.
+- Ícone adaptativo de foguete com uma pequena nota verde, alinhado ao tema espacial.
 
 ## Ambiente de desenvolvimento
 
