@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
     private TextView line(String s){TextView v=text(s,17,NAVY,false);v.setPadding(0,dp(4),0,dp(4));return v;}
 
     private void showHome(){
-        if(!db.configured()){showSetup();return;} db.ensureCycles(LocalDate.now()); startPage("Olá, vamos cuidar das tarefas!");
+        if(!db.configured()){showSetup();return;} db.ensureCycles(LocalDate.now()); String child=db.nickname().trim(); startPage(child.isEmpty()?"Olá, vamos cuidar das tarefas!":"Olá, "+child+"!");
         String[] dates=db.currentDates(); LocalDate end=LocalDate.parse(dates[1]);
         addCard(line("📅  Até "+end.format(DateTimeFormatter.ofPattern("dd/MM"))+"\n💰  Feito: "+MesadaDb.money(db.earned())+" de "+MesadaDb.money(db.cap())+"\n✨  Ainda disponível: "+MesadaDb.money(Math.max(0,db.cap()-db.allocated()))));
         addLabel("Tarefas de hoje"); List<MesadaDb.Occurrence> items=db.today();
